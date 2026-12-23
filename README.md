@@ -101,6 +101,15 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 
 소유 확인은 메타 태그 방식입니다. 받은 코드를 `site.config.ts`의 `verification.google`, `verification.naver`에 넣고 푸시하면 첫 화면에 태그가 들어갑니다. 등록 뒤 두 곳 모두 사이트맵 `https://loan.rejoice.kr/sitemap.xml`을 제출합니다. 소유 확인이 끝난 뒤에도 태그는 지우지 않습니다(지우면 확인이 풀릴 수 있음).
 
+## 광고 (Google AdSense)
+
+광고 설정은 `site.config.ts`의 `ads` 한 곳입니다. 상품 페이지에는 `<!-- @ad:content -->`(본문 중간)와 `<!-- @ad:beforeFaq -->`(자주 묻는 질문 바로 앞) 두 자리가 있습니다.
+
+- `adsEnabled: false`(지금): 자리표시를 지우기만 해서 광고 스크립트·빈 자리가 HTML에 전혀 없습니다.
+- 켤 때(AdSense 승인 뒤): `client`에 게시자 ID(`ca-pub-…`), `slots`에 자리별 광고 단위 ID를 넣고 `adsEnabled: true`. 값이 비었거나 형식이 틀리면 빌드가 멈춥니다.
+- 켜기 전에 개인정보처리방침의 '광고와 방문 분석 쿠키'를 고치고, `rejoice.kr/ads.txt`(루트 도메인)를 확인합니다.
+- 광고는 결과 버튼 바로 옆에 두지 않고, 자리마다 '광고' 표시가 붙습니다.
+
 ## 배포
 
 `main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트·빌드 후 GitHub Pages에 올립니다.

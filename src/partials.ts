@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { pages } from '../pages.config.ts';
 import { renderContent, escapeHtml } from './content/render.ts';
+import { ads } from '../site.config.ts';
+import { renderAds, type AdsConfig } from './content/ads.ts';
 import { faqJsonLd, robotsTxt, seoHead, sitemapXml } from './content/seo.ts';
 import { rules } from './data/rules.ts';
 import { disclaimerText } from './result/disclaimer.ts';
@@ -17,9 +19,10 @@ const partialDir = resolve(dirname(fileURLToPath(import.meta.url)), 'partials');
  * rules.json 기준일이 들어간 면책 문구를 넣습니다.
  * 본문의 {{v:규칙id}} 같은 자리표시를 rules.json 값으로 바꾸고(src/content/render.ts),
  * <!-- @seo --> 자리에 title·description·canonical·Open Graph 태그를 넣습니다.
+ * <!-- @ad:이름 --> 자리에는 광고 설정(site.config.ts의 ads)에 따라 광고를 넣거나 자리표시를 지웁니다.
  * FAQ가 있는 페이지에는 화면의 FAQ를 읽어 FAQPage 구조화 데이터(JSON-LD)를 </head> 앞에 넣습니다.
  */
-export function applyPartials(html: string, pagePath: string, read = readPartial): string {
+export function applyPartials(html: string, pagePath: string, read = readPartial, adsConfig: AdsConfig = ads): string {
   const withPartials = html
     .replace('<!-- @header -->', markCurrent(read('header'), pagePath))
     .replace('<!-- @footer -->', markCurrent(read('footer'), pagePath))
@@ -30,6 +33,7 @@ export function applyPartials(html: string, pagePath: string, read = readPartial
     if (!page) throw new Error(`pages.config.ts에 '${pagePath}' 페이지가 없어요.`);
     out = out.replace('<!-- @seo -->', seoHead(page, rules));
   }
+  out = renderAds(out, adsConfig);
   const jsonLd = faqJsonLd(out);
   if (jsonLd) out = out.replace('</head>', `  ${jsonLd}\n  </head>`);
   return out;

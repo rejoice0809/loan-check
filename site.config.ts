@@ -1,3 +1,5 @@
+import type { AdsConfig } from './src/content/ads.ts';
+
 // 사이트 설정. 주소는 여기 한 곳에서만 바꿉니다 (canonical, Open Graph, sitemap.xml, robots.txt가 모두 이 값을 씀).
 export const site = {
   /** 사이트 주소 (끝에 / 없이) */
@@ -14,3 +16,14 @@ export const site = {
    */
   verification: { google: 'tIOt84nYDCLnwORrNfWQeheW6aZdwTzZbR_xSq3otlQ', naver: '11bb2203d9859cb3cfc2ddc65bfce5223a4434d0' },
 } as const;
+
+/**
+ * 광고 설정 (Google AdSense). 승인 전에는 adsEnabled를 false로 둡니다.
+ * false면 광고 스크립트와 광고 자리가 HTML에 전혀 들어가지 않아요.
+ * 켤 때: client에 게시자 ID, slots에 자리별 광고 단위 ID를 넣고, 개인정보처리방침의 '광고와 방문 분석 쿠키'를 먼저 고칩니다.
+ */
+export const ads: AdsConfig = {
+  adsEnabled: false,
+  client: '',
+  slots: { content: '', beforeFaq: '' },
+};

@@ -25,9 +25,52 @@
       </section>
 
       <section class="content-section">
+        <h2>알려진 기준 한눈에 보기{{s:youthBogeumjari.maxAge}}</h2>
+        <ul>
+          <li><strong>주택</strong>: {{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택이에요. 아파트는 일반 <a href="/bogeumjari/">보금자리론</a>으로 확인해 보세요.</li>
+          <li><strong>나이</strong>: {{v:bogeumjari.minAge}} 이상 {{v:youthBogeumjari.maxAge}} 이하로 보도됐어요. 최소 나이는 보금자리론과 같은 민법상 성년으로 봤어요.</li>
+          <li><strong>생애최초</strong>: 본인과 배우자 모두 집을 가져 본 적이 없어야 해요.</li>
+          <li><strong>연소득</strong>: 미혼은 본인, 기혼은 부부합산으로 {{v:youthBogeumjari.incomeLimit}} 이하예요. 신혼부부는 한 명만 기준에 들면 돼요.</li>
+          <li><strong>면적</strong>: 전용면적 {{v:youthBogeumjari.maxArea}} 이하예요.</li>
+          <li><strong>오피스텔</strong>: 대상에 넣는 법 개정이 추진 중이라, 출시 때 포함되는지 확인해야 해요.</li>
+        </ul>
+      </section>
+
+      <!-- @ad:content -->
+
+      <section class="content-section">
+        <h2>지금까지 발표된 상품 내용</h2>
+        <p>
+          운영 계획은 이렇게 발표됐어요: {{v:youthBogeumjari.program}} 출시는 {{v:youthBogeumjari.launch}}로 예정돼 있어요{{s:youthBogeumjari.launch}}.
+          금리는 일반 보금자리론보다 약 {{v:youthBogeumjari.rateDiscount}} 낮은 수준으로 알려졌어요{{s:youthBogeumjari.rateDiscount}}.
+        </p>
+        <p>
+          생애최초 LTV는 수도권·규제지역 {{v:youthBogeumjari.ltvFirstHome.capital}}, 그 외 지역 {{v:youthBogeumjari.ltvFirstHome.other}}를
+          유지하고{{s:youthBogeumjari.ltvFirstHome.capital}}, 우대를 받으면 LTV가 최대 {{v:youthBogeumjari.ltvMax}}예요.
+          한도 계산은 공식 세부가 나온 뒤에 붙일게요.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>결과는 이렇게 읽어요</h2>
+        <ul>
+          <li><strong>가능성 높음</strong>: 입력한 답으로는 공개된 기준을 모두 충족해요. 출시 전이라 '잠정' 표시가 함께 붙어요.</li>
+          <li><strong>확인 필요</strong>: 예외나 조건에 따라 달라져서 은행·기관에 확인해야 해요.</li>
+          <li><strong>어려움</strong>: 공개된 기준 중 하나 이상에 걸려요. 결과의 '이유'에 어떤 기준인지 적어 드려요.</li>
+          <li><strong>대상 아님</strong>: 이 상품(변경)과 상관없는 경우예요. 맞는 상품이 있으면 함께 안내해요.</li>
+        </ul>
+        <p>
+          어떤 결과든 신용점수와 연체 기록, 기존 대출을 포함한 총부채원리금상환비율(DSR)은 이 사이트에서 묻지 않아요.
+          결과의 '은행에서 확인할 것'을 메모해 두었다가 상담할 때 그대로 물어보세요.
+        </p>
+      </section>
+
+      <section class="content-section">
         <h2>기준 표</h2>
         <!-- @rules-table:youthBogeumjari -->
       </section>
+
+      <!-- @ad:beforeFaq -->
 
       <section class="content-section faq" aria-labelledby="faq-title">
         <h2 id="faq-title">자주 묻는 질문</h2>
