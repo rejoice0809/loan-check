@@ -42,7 +42,8 @@ npm run preview    # 빌드 결과 미리 보기
 ## 폴더 구조
 
 ```
-pages.config.ts     페이지 목록 (빌드 입력·테스트 공용)
+pages.config.ts     페이지 목록과 페이지별 검색 제목·설명 (빌드 입력·SEO·sitemap·테스트 공용)
+site.config.ts      사이트 주소(https://loan.rejoice.kr)와 공유 이미지 설정 — 주소는 여기 한 곳에서만
 vite.config.ts      Vite·Vitest 설정
 src/styles.css      모바일 우선 공통 CSS
 src/main.ts         모든 페이지의 스크립트 진입점
@@ -52,7 +53,8 @@ src/judge/          판정 함수 (순수 함수, 입력과 rules를 받아 결�
 src/wizard/         단계형 질문 화면 (questions.ts: 질문·흐름, wizard.ts: 화면)
 src/content/render.ts 본문 자리표시를 rules.json 값으로 바꿈 (빌드 때)
 src/result/         결과 카드, 결과 링크(답을 URL 쿼리로), 사용한 규칙의 출처, 면책 문구
-public/             그대로 복사되는 파일 (favicon.svg)
+public/             그대로 복사되는 파일 (favicon.svg, og.png)
+scripts/og-image.html 공유 이미지 원본
 src/partials/       공통 헤더·푸터 HTML
 src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
 tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면을 눌러 봄)
@@ -82,3 +84,14 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 | `<!-- @sources:bogeumjari -->` | 상품 출처 목록 |
 
 없는 규칙 id를 쓰면 빌드가 멈춥니다.
+
+## SEO
+
+빌드하면 페이지마다 title·description·canonical·Open Graph 태그가 들어가고(`<!-- @seo -->` 자리, `src/content/seo.ts`), 상품 페이지에는 화면의 FAQ를 그대로 읽은 FAQPage 구조화 데이터(JSON-LD)가 들어갑니다. `dist/`에 `sitemap.xml`과 `robots.txt`도 만들어집니다(lastmod는 rules.json 기준일).
+
+- 주소를 바꾸려면 `site.config.ts`의 `url`만 고칩니다.
+- 페이지 제목·설명은 `pages.config.ts`에서 고치며 `{{v:규칙id}}` 자리표시를 쓸 수 있습니다.
+
+### OG 이미지 다시 만들기
+
+`scripts/og-image.html`을 크롬·엣지에서 열고 개발자도구로 화면 크기를 1200×630으로 맞춘 뒤 캡처해 `public/og.png`로 저장합니다. (`tests/seo.test.ts`가 크기를 검사합니다.)

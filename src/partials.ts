@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
+import { pages } from '../pages.config.ts';
 import { renderContent, escapeHtml } from './content/render.ts';
+import { faqJsonLd, robotsTxt, seoHead, sitemapXml } from './content/seo.ts';
 import { rules } from './data/rules.ts';
 import { disclaimerText } from './result/disclaimer.ts';
 
@@ -13,14 +15,24 @@ const partialDir = resolve(dirname(fileURLToPath(import.meta.url)), 'partials');
  * 빌드 결과 HTML에 그대로 들어가므로 자바스크립트 없이도 보입니다.
  * 현재 페이지 링크에는 aria-current="page"를 붙이고, 푸터의 <!-- @disclaimer -->에는
  * rules.json 기준일이 들어간 면책 문구를 넣습니다.
- * 마지막으로 본문의 {{v:규칙id}} 같은 자리표시를 rules.json 값으로 바꿉니다(src/content/render.ts).
+ * 본문의 {{v:규칙id}} 같은 자리표시를 rules.json 값으로 바꾸고(src/content/render.ts),
+ * <!-- @seo --> 자리에 title·description·canonical·Open Graph 태그를 넣습니다.
+ * FAQ가 있는 페이지에는 화면의 FAQ를 읽어 FAQPage 구조화 데이터(JSON-LD)를 </head> 앞에 넣습니다.
  */
 export function applyPartials(html: string, pagePath: string, read = readPartial): string {
   const withPartials = html
     .replace('<!-- @header -->', markCurrent(read('header'), pagePath))
     .replace('<!-- @footer -->', markCurrent(read('footer'), pagePath))
     .replace('<!-- @disclaimer -->', escapeHtml(disclaimerText(rules.asOf)));
-  return renderContent(withPartials, rules);
+  let out = renderContent(withPartials, rules);
+  if (out.includes('<!-- @seo -->')) {
+    const page = pages.find((x) => x.path === pagePath);
+    if (!page) throw new Error(`pages.config.ts에 '${pagePath}' 페이지가 없어요.`);
+    out = out.replace('<!-- @seo -->', seoHead(page, rules));
+  }
+  const jsonLd = faqJsonLd(out);
+  if (jsonLd) out = out.replace('</head>', `  ${jsonLd}\n  </head>`);
+  return out;
 }
 
 function readPartial(name: string): string {
@@ -42,6 +54,11 @@ export function partialsPlugin(): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, ctx) => applyPartials(html, toPagePath(ctx.path)),
+    },
+    // 빌드 결과에 sitemap.xml과 robots.txt를 만듭니다.
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(pages, rules.asOf) });
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() });
     },
   };
 }
