@@ -12,5 +12,5 @@ export const site = {
    * google: 구글 서치 콘솔 → URL 접두어 → HTML 태그의 content 값
    * naver: 네이버 서치어드바이저 → 사이트 등록 → HTML 태그의 content 값
    */
-  verification: { google: '', naver: '' },
+  verification: { google: 'tIOt84nYDCLnwORrNfWQeheW6aZdwTzZbR_xSq3otlQ', naver: '11bb2203d9859cb3cfc2ddc65bfce5223a4434d0' },
 } as const;

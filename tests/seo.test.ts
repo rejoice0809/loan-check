@@ -152,7 +152,7 @@ describe('검색 등록 소유 확인 메타 태그', () => {
 
   it('지금 설정값대로 첫 화면에 들어간다', () => {
     const home = built(pages.find((p) => p.path === '/')!);
-    expect(home.includes('google-site-verification')).toBe(site.verification.google !== '');
-    expect(home.includes('naver-site-verification')).toBe(site.verification.naver !== '');
+    expect(home.includes('google-site-verification')).toBe(site.verification.google.length > 0);
+    expect(home.includes('naver-site-verification')).toBe(site.verification.naver.length > 0);
   });
 });
