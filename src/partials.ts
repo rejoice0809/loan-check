@@ -2,18 +2,26 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
+import { rules } from './data/rules.ts';
+import { disclaimerText } from './result/disclaimer.ts';
 
 const partialDir = resolve(dirname(fileURLToPath(import.meta.url)), 'partials');
 
 /**
  * 각 HTML의 <!-- @header --> / <!-- @footer --> 자리에 공통 헤더·푸터를 넣습니다.
  * 빌드 결과 HTML에 그대로 들어가므로 자바스크립트 없이도 보입니다.
- * 현재 페이지 링크에는 aria-current="page"를 붙입니다.
+ * 현재 페이지 링크에는 aria-current="page"를 붙이고, 푸터의 <!-- @disclaimer -->에는
+ * rules.json 기준일이 들어간 면책 문구를 넣습니다.
  */
 export function applyPartials(html: string, pagePath: string, read = readPartial): string {
   return html
     .replace('<!-- @header -->', markCurrent(read('header'), pagePath))
-    .replace('<!-- @footer -->', markCurrent(read('footer'), pagePath));
+    .replace('<!-- @footer -->', markCurrent(read('footer'), pagePath))
+    .replace('<!-- @disclaimer -->', escapeHtml(disclaimerText(rules.asOf)));
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function readPartial(name: string): string {

@@ -132,10 +132,8 @@ export function judgeYouthBogeumjari(input: YouthBogeumjariInput, rules: RulesDa
   return {
     level: 'high',
     row: 8,
-    reasons: [
-      tag(rules, [ID.launch], '지금 알려진 기준을 모두 충족해요. 출시되면 받을 가능성이 높아요.'),
-      '아직 출시 전이라 정부 발표와 보도된 기준으로 판정했어요. 출시 때 기준이 바뀔 수 있어요.',
-    ],
+    // 출시 전 안내 문구는 결과 카드의 면책 문구(PRE_LAUNCH_NOTE)에 붙습니다.
+    reasons: [tag(rules, [ID.launch], '지금 알려진 기준을 모두 충족해요. 출시되면 받을 가능성이 높아요.')],
     bankChecks,
   };
 }

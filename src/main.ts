@@ -1,7 +1,10 @@
-// 모든 페이지가 불러오는 진입점. 상품 페이지의 [data-wizard] 자리에 질문 화면을 붙입니다.
+// 모든 페이지가 불러오는 진입점. 상품 페이지의 [data-wizard] 자리에 질문 화면과 결과 카드를 붙입니다.
 import { rules } from './data/rules.ts';
-import { screensFor, type ProductKey } from './wizard/questions.ts';
-import { mountWizard, renderSummary } from './wizard/wizard.ts';
+import { judgeAnswers } from './result/judgeAnswers.ts';
+import { renderResultCard } from './result/resultCard.ts';
+import { decodeAnswers, isComplete, shareUrl } from './result/share.ts';
+import { screensFor, type Answers, type ProductKey } from './wizard/questions.ts';
+import { mountWizard } from './wizard/wizard.ts';
 
 const PRODUCTS: readonly ProductKey[] = ['jeonse1house', 'bogeumjari', 'youthBogeumjari'];
 
@@ -9,10 +12,33 @@ const root = document.querySelector<HTMLElement>('[data-wizard]');
 const product = root?.dataset.wizard as ProductKey | undefined;
 
 if (root && product && PRODUCTS.includes(product)) {
+  const screens = screensFor(product, rules);
   const area = document.createElement('div');
   root.replaceChildren(area);
-  const wizard = mountWizard(area, screensFor(product, rules), {
-    // 6단계에서 결과 카드로 바뀝니다.
-    onComplete: (answers, screens) => renderSummary(area, screens, answers, () => wizard.backToLast()),
+
+  // 결과 링크로 열었으면 링크의 답으로 바로 결과를 보여 줍니다.
+  const fromLink = decodeAnswers(screens, location.search);
+  const linkComplete = location.search !== '' && isComplete(screens, fromLink);
+
+  const showResult = (answers: Answers) => {
+    renderResultCard(area, {
+      product,
+      judgement: judgeAnswers(product, answers, rules),
+      asOf: rules.asOf,
+      getShareUrl: () => shareUrl(location.href, screens, answers),
+      onEdit: () => wizard.backToLast(),
+      onRestart: () => {
+        // 링크로 열었던 답이 주소에 남지 않게 지움
+        if (location.search) history.replaceState(null, '', location.pathname);
+        wizard.restart();
+      },
+    });
+  };
+
+  const wizard = mountWizard(area, screens, {
+    initialAnswers: location.search ? fromLink : undefined,
+    onComplete: showResult,
   });
+
+  if (linkComplete) showResult(fromLink);
 }

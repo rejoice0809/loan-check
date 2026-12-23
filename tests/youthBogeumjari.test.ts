@@ -58,7 +58,7 @@ describe('청년미래보금자리론 판정 표', () => {
   it('8줄: 위에 안 걸림 → 출시되면 가능성 높음 (잠정)', () => {
     const r = judge({});
     expect(r).toMatchObject({ level: 'high', row: 8 });
-    expect(r.reasons.join()).toContain('출시 전');
+    expect(r.reasons.join()).toContain('출시되면');
   });
 });
 

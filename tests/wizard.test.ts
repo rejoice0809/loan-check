@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { rules } from '../src/data/rules.ts';
 import { screensFor, type Answers, type ProductKey } from '../src/wizard/questions.ts';
-import { mountWizard, renderSummary } from '../src/wizard/wizard.ts';
+import { mountWizard } from '../src/wizard/wizard.ts';
 
 let root: HTMLElement;
 
@@ -200,16 +200,29 @@ describe('화면 동작', () => {
     expect(pressed[0].textContent).toBe('2채 이상');
   });
 
-  it('답 고치기를 누르면 마지막 질문으로 돌아간다', () => {
+  it('backToLast는 마지막 질문 화면으로 돌아가고 답을 유지한다', () => {
     const screens = screensFor('youthBogeumjari', rules);
-    const handle = mountWizard(root, screens, {
-      onComplete: (answers) => renderSummary(root, screens, answers, () => handle.backToLast()),
-    });
+    const handle = mountWizard(root, screens, { onComplete: () => root.replaceChildren() });
     choose('houseType', '아파트');
     nextButton().click();
-    expect(root.querySelector('.wizard-summary dd')?.textContent).toBe('아파트');
-    root.querySelector<HTMLButtonElement>('.wizard-summary .btn')!.click();
-    expect(root.querySelector('[data-question="houseType"]')).not.toBeNull();
+    expect(root.querySelector('[data-question]')).toBeNull();
+    handle.backToLast();
+    expect(root.querySelector('[data-question="houseType"] .choice[aria-pressed="true"]')?.textContent).toBe('아파트');
+  });
+
+  it('restart는 답을 모두 지우고 처음으로', () => {
+    const { handle } = mount('jeonse1house');
+    choose('houseCount', '1채');
+    nextButton().click();
+    handle.restart();
+    expect(step()).toBe('1 / 1');
+    expect(root.querySelectorAll('.choice[aria-pressed="true"]')).toHaveLength(0);
+    expect(handle.answers()).toEqual({});
+  });
+
+  it('처음 답변(initialAnswers)으로 시작할 수 있다', () => {
+    mountWizard(root, screensFor('bogeumjari', rules), { onComplete: () => {}, initialAnswers: { age: 33 } });
+    expect(root.querySelector<HTMLInputElement>('[data-question="age"] input')?.value).toBe('33');
   });
 
   it('답변을 브라우저 저장소에 쓰지 않는다', () => {

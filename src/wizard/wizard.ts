@@ -1,7 +1,6 @@
 import { formatManwon } from '../judge/format.ts';
 import { formatNumberInput, parseNumberInput, withCommas } from './numberFormat.ts';
 import {
-  answerText,
   validateScreen,
   visibleAnswers,
   visibleScreens,
@@ -230,25 +229,6 @@ export function mountWizard(root: HTMLElement, allScreens: Screen[], options: Wi
     },
     answers: () => ({ ...answers }),
   };
-}
-
-/** 질문 완료 뒤 답변 요약 (6단계에서 결과 카드로 바뀝니다) */
-export function renderSummary(root: HTMLElement, screens: Screen[], answers: Answers, onEdit: () => void): void {
-  root.replaceChildren();
-  const box = el('div', 'wizard-summary');
-  const title = el('h2', '', '질문을 모두 마쳤어요');
-  title.tabIndex = -1;
-  const list = el('dl', 'summary-list');
-  for (const s of visibleScreens(screens, answers)) {
-    for (const question of s.questions) {
-      list.append(el('dt', '', question.label), el('dd', '', answerText(question, answers[question.id])));
-    }
-  }
-  const edit = button('답 고치기', 'btn btn-secondary');
-  edit.addEventListener('click', onEdit);
-  box.append(title, list, edit);
-  root.append(box);
-  title.focus();
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string): HTMLElementTagNameMap[K] {

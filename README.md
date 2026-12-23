@@ -50,6 +50,7 @@ src/data/rules.json 판정 기준 데이터 (값·기준일·출처·상태)
 src/data/rules.ts   기준 데이터 타입과 도우미(getRule, getNumber, validateRules)
 src/judge/          판정 함수 (순수 함수, 입력과 rules를 받아 결과를 돌려줌)
 src/wizard/         단계형 질문 화면 (questions.ts: 질문·흐름, wizard.ts: 화면)
+src/result/         결과 카드, 결과 링크(답을 URL 쿼리로), 사용한 규칙의 출처, 면책 문구
 public/             그대로 복사되는 파일 (favicon.svg)
 src/partials/       공통 헤더·푸터 HTML
 src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
