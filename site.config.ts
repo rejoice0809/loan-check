@@ -7,4 +7,10 @@ export const site = {
   locale: 'ko_KR',
   /** 공유 이미지 (public/og.png, 1200×630) */
   ogImage: { path: '/og.png', width: 1200, height: 630, alt: '전세대출·보금자리론 자격 체크 - 2027년 1월 바뀌는 기준으로 미리 확인' },
+  /**
+   * 검색 등록 소유 확인 코드 (메타 태그 방식). 첫 화면(/)에만 넣습니다. 비어 있으면 태그를 넣지 않습니다.
+   * google: 구글 서치 콘솔 → URL 접두어 → HTML 태그의 content 값
+   * naver: 네이버 서치어드바이저 → 사이트 등록 → HTML 태그의 content 값
+   */
+  verification: { google: '', naver: '' },
 } as const;

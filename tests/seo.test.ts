@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { pages } from '../pages.config.ts';
 import { site } from '../site.config.ts';
-import { extractFaq, faqJsonLd, robotsTxt, sitemapXml } from '../src/content/seo.ts';
+import { extractFaq, faqJsonLd, robotsTxt, sitemapXml, verificationTags } from '../src/content/seo.ts';
 import { rules } from '../src/data/rules.ts';
 import { applyPartials } from '../src/partials.ts';
 
@@ -129,3 +129,30 @@ function walk(dir: string): string[] {
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
 }
+
+describe('검색 등록 소유 확인 메타 태그', () => {
+  const codes = { google: 'g-code_123', naver: 'n-code456' };
+
+  it('첫 화면에만 구글·네이버 태그를 넣는다', () => {
+    expect(verificationTags('/', codes)).toEqual([
+      '<meta name="google-site-verification" content="g-code_123" />',
+      '<meta name="naver-site-verification" content="n-code456" />',
+    ]);
+    expect(verificationTags('/bogeumjari/', codes)).toEqual([]);
+  });
+
+  it('코드가 비어 있으면 태그를 넣지 않는다', () => {
+    expect(verificationTags('/', { google: '', naver: '' })).toEqual([]);
+    expect(verificationTags('/', { google: '', naver: 'n' })).toHaveLength(1);
+  });
+
+  it('코드 안의 따옴표는 이스케이프한다', () => {
+    expect(verificationTags('/', { google: 'a"b', naver: '' })[0]).toContain('content="a&quot;b"');
+  });
+
+  it('지금 설정값대로 첫 화면에 들어간다', () => {
+    const home = built(pages.find((p) => p.path === '/')!);
+    expect(home.includes('google-site-verification')).toBe(site.verification.google !== '');
+    expect(home.includes('naver-site-verification')).toBe(site.verification.naver !== '');
+  });
+});

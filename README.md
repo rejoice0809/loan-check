@@ -97,6 +97,10 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 
 `scripts/og-image.html`을 크롬·엣지에서 열고 개발자도구로 화면 크기를 1200×630으로 맞춘 뒤 캡처해 `public/og.png`로 저장합니다. (`tests/seo.test.ts`가 크기를 검사합니다.)
 
+## 검색 등록 (구글·네이버)
+
+소유 확인은 메타 태그 방식입니다. 받은 코드를 `site.config.ts`의 `verification.google`, `verification.naver`에 넣고 푸시하면 첫 화면에 태그가 들어갑니다. 등록 뒤 두 곳 모두 사이트맵 `https://loan.rejoice.kr/sitemap.xml`을 제출합니다. 소유 확인이 끝난 뒤에도 태그는 지우지 않습니다(지우면 확인이 풀릴 수 있음).
+
 ## 배포
 
 `main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트·빌드 후 GitHub Pages에 올립니다.

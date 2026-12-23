@@ -28,7 +28,17 @@ export function seoHead(page: PageEntry, rules: RulesData): string {
     `<meta property="og:image:height" content="${site.ogImage.height}" />`,
     `<meta property="og:image:alt" content="${escapeHtml(site.ogImage.alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    ...verificationTags(page.path),
   ].join('\n    ');
+}
+
+/** 검색 등록 소유 확인 메타 태그. 첫 화면(/)에만, 코드가 있을 때만 넣습니다. */
+export function verificationTags(path: string, codes: { google: string; naver: string } = site.verification): string[] {
+  if (path !== '/') return [];
+  const tags: string[] = [];
+  if (codes.google) tags.push(`<meta name="google-site-verification" content="${escapeHtml(codes.google)}" />`);
+  if (codes.naver) tags.push(`<meta name="naver-site-verification" content="${escapeHtml(codes.naver)}" />`);
+  return tags;
 }
 
 export interface FaqEntry {
