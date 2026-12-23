@@ -88,7 +88,7 @@ describe('결과 카드 내용', () => {
     expect(a.href).toBe('https://bank.hf.go.kr/IBMN01M002');
     expect(a.target).toBe('_blank');
     expect(a.rel).toBe('noopener noreferrer');
-    expect(text('.source-list li')).toBe('HF 보금자리론 상품 안내 (2026-12-23)');
+    expect(text('.source-list li')).toBe('HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭) (2026-12-23)');
   });
 
   it('기준일은 rules.json 값과 같다', () => {

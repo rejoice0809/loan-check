@@ -360,7 +360,7 @@
       "value": 19,
       "unit": "세",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "민법상 성년(만 19세 이상)."
@@ -372,7 +372,7 @@
       "value": 1,
       "unit": "채",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "사려는 집(본건 주택)을 빼고 무주택 또는 1주택."
@@ -384,7 +384,7 @@
       "value": 7000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "연소득 7천만원 이하 (미혼은 본인, 기혼은 부부합산)."
@@ -396,7 +396,7 @@
       "value": 8500,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "혼인 7년 이내 신혼부부는 부부합산 8,500만원 이하."
@@ -408,7 +408,7 @@
       "value": 7000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "신혼가구는 부부합산 소득기준을 넘어도 부부 중 1인(채무자, 대출 신청인)의 연소득이 7천만원 이하면 소득 요건 충족으로 봄. 소득이 적은 배우자가 채무자로 신청할 수 있음.",
@@ -421,7 +421,7 @@
       "value": 9000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "미성년 자녀 1명 가구는 9천만원 이하."
@@ -433,7 +433,7 @@
       "value": 10000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "미성년 자녀 2명 이상 가구는 1억원 이하."
@@ -445,7 +445,7 @@
       "value": 7,
       "unit": "년",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "혼인신고 7년 이내."
@@ -457,7 +457,7 @@
       "value": 60000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "주택가격 6억원 이하."
@@ -469,7 +469,7 @@
       "value": 36000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "최대 3.6억원."
@@ -481,7 +481,7 @@
       "value": 40000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "다자녀 가구·전세사기피해자는 최대 4억원."
@@ -493,7 +493,7 @@
       "value": 42000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "생애최초 구입자는 최대 4.2억원."
@@ -505,7 +505,7 @@
       "value": 70,
       "unit": "%",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "아파트 LTV 70%."
@@ -517,7 +517,7 @@
       "value": 65,
       "unit": "%",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "아파트 외 기타주택 LTV 65%."
@@ -529,7 +529,7 @@
       "value": 10,
       "unit": "%p",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "규제지역 등은 LTV 10%p 차감. 생애최초·실수요자는 차감하지 않음."
@@ -541,7 +541,7 @@
       "value": 7000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "실수요자(LTV 차감 제외): 구입용, 무주택, 주택가격 6억원 이하, 부부합산 연소득 7천만원 이하."
@@ -553,7 +553,7 @@
       "value": 60000,
       "unit": "만원",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "실수요자(LTV 차감 제외)의 주택가격 기준 6억원 이하."
@@ -565,7 +565,7 @@
       "value": 60,
       "unit": "%",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "DTI 60% 이내. 사이트에서는 계산하지 않고 '은행 확인 필요'에 넣음."
@@ -577,7 +577,7 @@
       "value": 271,
       "unit": "점",
       "asOf": "2026-12-23",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "CB점수 271점 이상. 사이트에서는 입력받지 않고 '은행 확인 필요'에 넣음."
@@ -590,7 +590,7 @@
       "unit": null,
       "asOf": "2026-12-23",
       "effectiveFrom": "2027-01-25",
-      "sourceTitle": "HF 보금자리론 상품 안내",
+      "sourceTitle": "HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
       "description": "2027년 1월 25일 신청분부터 소득심사 방법 변경."

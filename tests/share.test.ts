@@ -75,7 +75,7 @@ describe('사용한 규칙과 출처', () => {
 
   it('보금자리론 결과의 출처는 HF 상품 안내 하나로 합친다', () => {
     const { sources } = judgeAnswers('bogeumjari', cases[6][1], rules);
-    expect(sources).toEqual([{ title: 'HF 보금자리론 상품 안내', url: 'https://bank.hf.go.kr/IBMN01M002', asOf: '2026-12-23' }]);
+    expect(sources).toEqual([{ title: 'HF 보금자리론 상품 안내 (보금자리론 → 신청 대상 탭)', url: 'https://bank.hf.go.kr/IBMN01M002', asOf: '2026-12-23' }]);
   });
 
   it('출처마다 기준일이 있고, 같은 출처는 가장 늦은 기준일을 쓴다', () => {
