@@ -48,6 +48,7 @@ src/styles.css      모바일 우선 공통 CSS
 src/main.ts         모든 페이지의 스크립트 진입점
 src/data/rules.json 판정 기준 데이터 (값·기준일·출처·상태)
 src/data/rules.ts   기준 데이터 타입과 도우미(getRule, getNumber, validateRules)
+src/judge/          판정 함수 (순수 함수, 입력과 rules를 받아 결과를 돌려줌)
 src/partials/       공통 헤더·푸터 HTML
 src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
 tests/              Vitest 테스트
