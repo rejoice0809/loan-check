@@ -46,7 +46,18 @@ pages.config.ts     페이지 목록 (빌드 입력·테스트 공용)
 vite.config.ts      Vite·Vitest 설정
 src/styles.css      모바일 우선 공통 CSS
 src/main.ts         모든 페이지의 스크립트 진입점
+src/data/rules.json 판정 기준 데이터 (값·기준일·출처·상태)
+src/data/rules.ts   기준 데이터 타입과 도우미(getRule, getNumber, validateRules)
 src/partials/       공통 헤더·푸터 HTML
 src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
 tests/              Vitest 테스트
 ```
+
+## 기준 데이터 (src/data/rules.json)
+
+판정 기준은 이 파일 한 곳에만 둡니다. 규칙마다 `id`, `value`, `unit`, `asOf`(기준일), `sourceUrl`, `status`, `description`을 적습니다.
+
+- 금액 단위는 만원, 비율은 %, 비율 차이는 %p입니다.
+- `status`: `확정`(공식 원문 확인) / `잠정`(발표됐지만 세부 미정, 또는 보도로만 확인) / `미확인`(확인 못 함·최신 여부 모름)
+- 기준이 바뀌면 값·기준일·출처·상태를 고치고 `npm test`를 돌립니다. `tests/rules.test.ts`가 기준일·출처 누락과 상태를 검사하므로, 상태를 바꿀 때는 테스트의 기대값도 함께 고칩니다.
+- `regulatedAreas`(규제지역 목록)는 아직 비어 있습니다(TODO).
