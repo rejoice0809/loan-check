@@ -49,9 +49,11 @@ src/main.ts         모든 페이지의 스크립트 진입점
 src/data/rules.json 판정 기준 데이터 (값·기준일·출처·상태)
 src/data/rules.ts   기준 데이터 타입과 도우미(getRule, getNumber, validateRules)
 src/judge/          판정 함수 (순수 함수, 입력과 rules를 받아 결과를 돌려줌)
+src/wizard/         단계형 질문 화면 (questions.ts: 질문·흐름, wizard.ts: 화면)
+public/             그대로 복사되는 파일 (favicon.svg)
 src/partials/       공통 헤더·푸터 HTML
 src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
-tests/              Vitest 테스트
+tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면을 눌러 봄)
 ```
 
 ## 기준 데이터 (src/data/rules.json)
