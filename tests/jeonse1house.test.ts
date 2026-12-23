@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rules, type RulesData } from '../src/data/rules.ts';
-import { formatManwon, judgeJeonse1House, type Jeonse1HouseInput } from '../src/judge/jeonse1house.ts';
+import { formatManwon } from '../src/judge/format.ts';
+import { judgeJeonse1House, type Jeonse1HouseInput } from '../src/judge/jeonse1house.ts';
 
 /** 그 밖의 1주택자(표 5·6줄)에 해당하는 기본 입력 */
 const base: Jeonse1HouseInput = {

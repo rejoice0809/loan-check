@@ -411,7 +411,8 @@
       "sourceTitle": "HF 보금자리론 상품 안내",
       "sourceUrl": "https://bank.hf.go.kr/IBMN01M002",
       "status": "확정",
-      "description": "신혼부부는 둘 중 1명의 연소득이 7천만원 이하면 소득 요건 인정."
+      "description": "신혼부부는 신청인 본인의 연소득이 7천만원 이하면 부부합산 기준을 넘어도 소득 요건 인정.",
+      "note": "기획서 판정 표는 '본인', 기준 표는 '1명'으로 적혀 있음. 판정은 '본인' 기준. HF 원문 표현을 공개 전에 다시 확인할 것."
     },
     {
       "id": "bogeumjari.incomeLimit.oneChild",
