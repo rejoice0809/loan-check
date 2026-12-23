@@ -179,3 +179,11 @@ describe('은행 확인 목록과 입력 검사', () => {
     expect(() => judge({ incomeSelf: Number.NaN })).toThrow(RangeError);
   });
 });
+
+describe('리뷰 수정: 예상 한도 문장', () => {
+  it("금액 뒤 조사는 '과' (만원과, 억원과)", () => {
+    const text = judge({}).reasons.join(' ');
+    expect(text).toMatch(/최대한도 [^×]+원과 집값/);
+    expect(text).not.toContain('원와');
+  });
+});

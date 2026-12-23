@@ -54,3 +54,25 @@ describe('공통 헤더·푸터', () => {
     expect(toPagePath('/bogeumjari/')).toBe('/bogeumjari/');
   });
 });
+
+describe('404 페이지', () => {
+  const html = readFileSync(resolve(root, '404.html'), 'utf8');
+
+  it('한국어 404 화면이 있고, 검색에 나오지 않게 noindex를 단다', () => {
+    expect(html).toContain('<html lang="ko">');
+    expect(html).toContain('<h1>페이지를 찾을 수 없어요</h1>');
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+  });
+
+  it('링크와 파일 주소는 모두 /로 시작한다 (어느 주소에서 열려도 동작)', () => {
+    for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) expect(m[1].startsWith('/')).toBe(true);
+  });
+
+  it('공통 헤더·푸터가 들어가고 sitemap 대상(pages 목록)에는 없다', () => {
+    const out = applyPartials(html, '/404.html');
+    expect(out).toContain('<header class="site-header">');
+    expect(out).toContain(disclaimerText(rules.asOf));
+    expect(out).not.toContain('<!-- @');
+    expect(pages.some((p) => p.file === '404.html')).toBe(false);
+  });
+});

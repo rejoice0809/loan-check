@@ -31,6 +31,7 @@ npm run preview    # 빌드 결과 미리 보기
 | `/about/` | `about/index.html` | 사이트 소개 |
 | `/privacy/` | `privacy/index.html` | 개인정보처리방침 |
 | `/changelog/` | `changelog/index.html` | 변경 이력 |
+| (없는 주소) | `404.html` | 페이지를 찾을 수 없어요 (noindex, sitemap 제외, vite.config.ts에서 따로 빌드) |
 
 페이지를 추가하려면 HTML 파일을 만들고 `pages.config.ts`에 한 줄을 넣으면 빌드 입력과 테스트에 함께 반영됩니다.
 

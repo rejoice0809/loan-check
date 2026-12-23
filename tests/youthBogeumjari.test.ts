@@ -157,3 +157,39 @@ describe('은행 확인 목록과 입력 검사', () => {
     expect(() => judge({ age: Number.NaN })).toThrow(RangeError);
   });
 });
+
+describe('리뷰 수정: 신혼 소득은 소득이 있는 사람만 따짐', () => {
+  it('배우자 소득이 0원이면 본인 소득만 본다 (본인 2억원 → 어려움)', () => {
+    const r = judge({ marital: 'newlywed', incomeSelf: 20000, incomeSpouse: 0 });
+    expect(r).toMatchObject({ level: 'hard', row: 5 });
+    expect(r.reasons.join()).toContain('소득이 있는 사람');
+  });
+
+  it('본인 소득이 0원이면 배우자 소득만 본다', () => {
+    expect(judge({ marital: 'newlywed', incomeSelf: 0, incomeSpouse: 7001 }).row).toBe(5);
+    expect(judge({ marital: 'newlywed', incomeSelf: 0, incomeSpouse: 7000 }).row).toBe(8);
+  });
+
+  it('한 사람만 벌고 7,000만원 이하면 통과, 둘 다 0원이어도 소득 초과는 아님', () => {
+    expect(judge({ marital: 'newlywed', incomeSelf: 7000, incomeSpouse: 0 }).row).toBe(8);
+    expect(judge({ marital: 'newlywed', incomeSelf: 0, incomeSpouse: 0 }).row).toBe(8);
+  });
+});
+
+describe('리뷰 수정: 최소 나이 만 19세 (보금자리론 기준)', () => {
+  it('만 18세는 어려움, 만 19세는 통과', () => {
+    const r = judge({ age: 18 });
+    expect(r).toMatchObject({ level: 'hard', row: 3 });
+    expect(r.reasons.join()).toContain('만 19세 이상');
+    expect(r.reasons.join()).not.toContain(TENTATIVE_TAG);
+    expect(judge({ age: 19 }).row).toBe(8);
+  });
+
+  it('최소 나이는 rules.json의 bogeumjari.minAge 값을 쓴다', () => {
+    const changed: RulesData = {
+      ...rules,
+      rules: rules.rules.map((r) => (r.id === 'bogeumjari.minAge' ? { ...r, value: 20 } : r)),
+    };
+    expect(judgeYouthBogeumjari({ ...base, age: 19 }, changed).row).toBe(3);
+  });
+});

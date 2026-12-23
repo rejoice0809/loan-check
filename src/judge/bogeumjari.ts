@@ -170,6 +170,6 @@ function limitReasons(input: PurchaseInput, rules: RulesData, estimatedLimit: nu
   const { ltv, deducted } = bogeumjariLtv(input, rules);
   const ltvText = deducted ? `LTV ${ltv}%(규제지역 ${getNumber(rules, ID.ltvDeduction)}%p 차감)` : `LTV ${ltv}%`;
   return [
-    `예상 한도는 ${formatManwon(estimatedLimit)}이에요. 최대한도 ${formatManwon(maxLoan)}와 집값 × ${ltvText} 중 작은 값이에요.`,
+    `예상 한도는 ${formatManwon(estimatedLimit)}이에요. 최대한도 ${formatManwon(maxLoan)}과 집값 × ${ltvText} 중 작은 값이에요.`,
   ];
 }

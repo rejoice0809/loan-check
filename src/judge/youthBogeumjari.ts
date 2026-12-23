@@ -15,6 +15,8 @@ export const TENTATIVE_TAG = '(잠정 기준)';
 const ID = {
   priceCap: 'youthBogeumjari.priceCap',
   maxAge: 'youthBogeumjari.maxAge',
+  /** 최소 나이는 보금자리론과 같은 민법상 성년(만 19세)을 씁니다. */
+  minAge: 'bogeumjari.minAge',
   firstHome: 'youthBogeumjari.firstHomeRequired',
   incomeLimit: 'youthBogeumjari.incomeLimit',
   newlywedOneEarner: 'youthBogeumjari.newlywedOneEarnerEnough',
@@ -29,9 +31,16 @@ function tag(rules: RulesData, ruleIds: string[], text: string): string {
   return tentative ? `${text} ${TENTATIVE_TAG}` : text;
 }
 
-/** 소득 기준 초과인지: 미혼은 본인, 기혼은 부부합산, 신혼은 둘 다 초과일 때만 */
-function overIncome(input: PurchaseInput, limit: number): boolean {
-  if (input.marital === 'newlywed') return input.incomeSelf > limit && input.incomeSpouse > limit;
+/**
+ * 소득 기준 초과인지: 미혼은 본인, 기혼은 부부합산.
+ * 신혼은 소득이 있는 사람만 따져서, 그 사람들이 모두 기준을 넘으면 초과입니다.
+ * (소득이 없는 배우자를 '기준 이하인 1명'으로 세지 않음. 예: 본인 2억원·배우자 0원 → 초과)
+ */
+export function overIncome(input: PurchaseInput, limit: number): boolean {
+  if (input.marital === 'newlywed') {
+    const earners = [input.incomeSelf, input.incomeSpouse].filter((v) => v > 0);
+    return earners.length > 0 && earners.every((v) => v > limit);
+  }
   return householdIncome(input) > limit;
 }
 
@@ -71,8 +80,17 @@ export function judgeYouthBogeumjari(input: YouthBogeumjariInput, rules: RulesDa
     };
   }
 
-  // 3. 만 40세 이상 (보도 기준)
+  // 3. 만 40세 이상 (보도 기준), 또는 만 19세 미만 (민법상 성년)
   const maxAge = getNumber(rules, ID.maxAge);
+  const minAge = getNumber(rules, ID.minAge);
+  if (input.age < minAge) {
+    return {
+      level: 'hard',
+      row: 3,
+      reasons: [`만 ${minAge}세 이상(민법상 성년)만 신청할 수 있어요.`],
+      bankChecks,
+    };
+  }
   if (input.age > maxAge) {
     return {
       level: 'hard',
@@ -97,7 +115,9 @@ export function judgeYouthBogeumjari(input: YouthBogeumjariInput, rules: RulesDa
   if (overIncome(input, incomeLimit)) {
     const text =
       input.marital === 'newlywed'
-        ? `신혼부부 두 사람 모두 연소득이 ${formatManwon(incomeLimit)}을 넘어요. 한 명만 기준 이하여도 돼요.`
+        ? input.incomeSelf > 0 && input.incomeSpouse > 0
+          ? `신혼부부 두 사람 모두 연소득이 ${formatManwon(incomeLimit)}을 넘어요. 한 명만 기준 이하여도 돼요.`
+          : `신혼부부 중 소득이 있는 사람의 연소득이 ${formatManwon(incomeLimit)}을 넘어요.`
         : `${input.marital === 'single' ? '본인' : '부부합산'} 연소득이 ${formatManwon(incomeLimit)}을 넘어요.`;
     return {
       level: 'hard',

@@ -26,10 +26,13 @@ if (root && product && PRODUCTS.includes(product)) {
       judgement: judgeAnswers(product, answers, rules),
       asOf: rules.asOf,
       getShareUrl: () => shareUrl(location.href, screens, answers),
-      onEdit: () => wizard.backToLast(),
+      // 링크로 열었던 답이 주소에 남지 않게 지움 (고친 뒤 새로고침하면 옛 답이 나오지 않게)
+      onEdit: () => {
+        clearQuery();
+        wizard.backToLast();
+      },
       onRestart: () => {
-        // 링크로 열었던 답이 주소에 남지 않게 지움
-        if (location.search) history.replaceState(null, '', location.pathname);
+        clearQuery();
         wizard.restart();
       },
     });
@@ -41,4 +44,8 @@ if (root && product && PRODUCTS.includes(product)) {
   });
 
   if (linkComplete) showResult(fromLink);
+}
+
+function clearQuery(): void {
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 }

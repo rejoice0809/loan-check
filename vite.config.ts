@@ -11,7 +11,11 @@ export default defineConfig({
   plugins: [partialsPlugin()],
   build: {
     rollupOptions: {
-      input: Object.fromEntries(pages.map((p) => [p.name, resolve(root, p.file)])),
+      // 404.html은 검색·sitemap 대상이 아니라 pages 목록 밖에서 따로 넣음
+      input: {
+        ...Object.fromEntries(pages.map((p) => [p.name, resolve(root, p.file)])),
+        notFound: resolve(root, '404.html'),
+      },
     },
   },
   test: {
