@@ -6,6 +6,7 @@ import { pages } from '../pages.config.ts';
 import { renderContent, escapeHtml } from './content/render.ts';
 import { ads } from '../site.config.ts';
 import { renderAds, type AdsConfig } from './content/ads.ts';
+import { staleWarning } from './content/freshness.ts';
 import { faqJsonLd, robotsTxt, seoHead, sitemapXml } from './content/seo.ts';
 import { rules } from './data/rules.ts';
 import { disclaimerText } from './result/disclaimer.ts';
@@ -58,6 +59,11 @@ export function partialsPlugin(): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, ctx) => applyPartials(html, toPagePath(ctx.path)),
+    },
+    // 기준일이 30일 넘게 지났으면 빌드 때 경고 (빌드는 계속)
+    buildStart() {
+      const warning = staleWarning(rules.asOf);
+      if (warning) this.warn(warning);
     },
     // 빌드 결과에 sitemap.xml과 robots.txt를 만듭니다.
     generateBundle() {

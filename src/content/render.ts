@@ -10,6 +10,11 @@ import { sourcesOf } from '../result/judgeAnswers.ts';
  *   {{s:규칙id}}                   상태 표시: 잠정 → '(잠정)', 미확인 → '(확인 중)', 확정 → 없음
  *   {{d:규칙id}}                   규칙 기준일
  *   {{options:규칙id}}             선택지형 값을 목록(<ul>)으로
+ *   {{t:상품}}                     상품에 '잠정' 규칙이 하나라도 있으면 ' (잠정)', 없으면 없음 (제목용 글자)
+ *   {{chip:상품}}                  상품에 '잠정' 규칙이 있으면 '잠정' 표시 칩, 없으면 없음
+ *   <!-- @if-tentative:상품 -->…<!-- @end-if -->   상품에 '잠정' 규칙이 있을 때만 남기는 글
+ *
+ * '잠정' 표시는 모두 rules.json 상태에서 만들어서, 공식 세부가 나와 상태를 '확정'으로 바꾸면 표시가 사라집니다.
  *   <!-- @rules-table:상품 -->     상품의 기준 표
  *   <!-- @sources:상품 -->         상품 규칙의 출처 목록
  *
@@ -17,6 +22,13 @@ import { sourcesOf } from '../result/judgeAnswers.ts';
  */
 export function renderContent(html: string, rules: RulesData): string {
   let out = html
+    .replace(/<!-- @if-tentative:(\w+) -->([\s\S]*?)<!-- @end-if -->/g, (_, product: string, body: string) =>
+      productTentative(rules, checkProduct(rules, product)) ? body : '',
+    )
+    .replace(/\{\{t:(\w+)\}\}/g, (_, product: string) => (productTentative(rules, checkProduct(rules, product)) ? ' (잠정)' : ''))
+    .replace(/\{\{chip:(\w+)\}\}/g, (_, product: string) =>
+      productTentative(rules, checkProduct(rules, product)) ? '<span class="status status-tentative">잠정</span>' : '',
+    )
     .replace(/<!-- @rules-table:(\w+) -->/g, (_, product: string) => rulesTable(rules, checkProduct(rules, product)))
     .replace(/<!-- @sources:(\w+) -->/g, (_, product: string) => sourcesList(rulesOf(rules, checkProduct(rules, product))))
     .replace(/\{\{options:([\w.]+)\}\}/g, (_, id: string) => optionsList(getRule(rules, id)))
@@ -24,9 +36,14 @@ export function renderContent(html: string, rules: RulesData): string {
     .replace(/\{\{v:([\w.]+)\}\}/g, (_, id: string) => escapeHtml(formatRuleValue(getRule(rules, id))))
     .replace(/\{\{s:([\w.]+)\}\}/g, (_, id: string) => statusMark(getRule(rules, id)))
     .replace(/\{\{d:([\w.]+)\}\}/g, (_, id: string) => escapeHtml(getRule(rules, id).asOf));
-  const leftover = out.match(/\{\{[^}]*\}\}|<!-- @(rules-table|sources):[^>]*-->/);
+  const leftover = out.match(/\{\{[^}]*\}\}|<!-- @(rules-table|sources|if-tentative|end-if)[^>]*-->/);
   if (leftover) throw new Error(`알 수 없는 자리표시: ${leftover[0]}`);
   return out;
+}
+
+/** 상품 규칙 중 '잠정'이 하나라도 있는지 */
+export function productTentative(rules: RulesData, product: ProductId): boolean {
+  return rulesOf(rules, product).some((r) => r.status === '잠정');
 }
 
 function checkProduct(rules: RulesData, product: string): ProductId {

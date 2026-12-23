@@ -18,6 +18,8 @@ export interface ResultCardOptions {
   asOf: string;
   onRestart: () => void;
   onEdit: () => void;
+  /** 상품 규칙 중 '잠정'이 있는지 (src/content/render.ts의 productTentative) */
+  productTentative: boolean;
   /** 결과 링크를 만들어 돌려줍니다. */
   getShareUrl: () => string;
 }
@@ -37,7 +39,9 @@ export function renderResultCard(root: HTMLElement, options: ResultCardOptions):
   title.id = 'result-title';
   title.tabIndex = -1;
   title.append(el('span', 'visually-hidden', '판정 결과: '), el('span', `badge badge-${result.level}`, LEVEL_LABEL[result.level]));
-  if (product === 'youthBogeumjari' && result.level !== 'na') title.append(el('span', 'badge badge-tentative', '잠정'));
+  // 상품에 '잠정' 규칙이 있으면 잠정 배지와 출시 전 안내 (rules.json 상태가 모두 '확정'이 되면 사라짐)
+  const tentative = options.productTentative;
+  if (tentative && result.level !== 'na') title.append(el('span', 'badge badge-tentative', '잠정'));
   head.append(title);
   card.append(head);
 
@@ -75,7 +79,7 @@ export function renderResultCard(root: HTMLElement, options: ResultCardOptions):
   // 면책 문구 (결과 카드 바로 아래)
   const disclaimer = el('div', 'result-disclaimer');
   disclaimer.append(el('p', '', disclaimerText(asOf)));
-  if (product === 'youthBogeumjari') disclaimer.append(el('p', '', PRE_LAUNCH_NOTE));
+  if (tentative) disclaimer.append(el('p', '', PRE_LAUNCH_NOTE));
 
   // 버튼
   const actions = el('div', 'result-actions');

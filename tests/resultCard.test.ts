@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { productTentative } from '../src/content/render.ts';
 import { rules } from '../src/data/rules.ts';
 import { disclaimerText, PRE_LAUNCH_NOTE } from '../src/result/disclaimer.ts';
 import { judgeAnswers } from '../src/result/judgeAnswers.ts';
@@ -21,6 +22,7 @@ function render(product: ProductKey, answers: Answers, patch: Partial<ResultCard
     product,
     judgement: judgeAnswers(product, answers, rules),
     asOf: rules.asOf,
+    productTentative: productTentative(rules, product),
     onRestart: vi.fn(),
     onEdit: vi.fn(),
     getShareUrl: () => 'https://loan.rejoice.kr/test/?a=1',

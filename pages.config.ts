@@ -46,10 +46,10 @@ export const pages: PageEntry[] = [
     name: 'youth-bogeumjari',
     file: 'youth-bogeumjari/index.html',
     path: '/youth-bogeumjari/',
-    title: '청년미래보금자리론 예비 체크 (잠정)',
-    docTitle: '청년미래보금자리론 조건 예비 체크 (잠정) | 자격·출시일',
+    title: '청년미래보금자리론 예비 체크{{t:youthBogeumjari}}',
+    docTitle: '청년미래보금자리론 조건 예비 체크{{t:youthBogeumjari}} | 자격·출시일',
     description:
-      '{{v:youthBogeumjari.launch}} 출시 예정인 청년미래보금자리론({{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택)의 나이·소득·면적 조건을 발표·보도 기준으로 미리 확인해 보세요. 기준은 잠정이에요.',
+      '{{v:youthBogeumjari.launch}} 출시 예정인 청년미래보금자리론({{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택)의 나이·소득·면적 조건을 발표·보도 기준으로 미리 확인해 보세요.<!-- @if-tentative:youthBogeumjari --> 기준은 잠정이에요.<!-- @end-if -->',
   },
   {
     name: 'about',

@@ -1,4 +1,5 @@
 // 모든 페이지가 불러오는 진입점. 상품 페이지의 [data-wizard] 자리에 질문 화면과 결과 카드를 붙입니다.
+import { productTentative } from './content/render.ts';
 import { rules } from './data/rules.ts';
 import { judgeAnswers } from './result/judgeAnswers.ts';
 import { renderResultCard } from './result/resultCard.ts';
@@ -25,6 +26,7 @@ if (root && product && PRODUCTS.includes(product)) {
       product,
       judgement: judgeAnswers(product, answers, rules),
       asOf: rules.asOf,
+      productTentative: productTentative(rules, product),
       getShareUrl: () => shareUrl(location.href, screens, answers),
       // 링크로 열었던 답이 주소에 남지 않게 지움 (고친 뒤 새로고침하면 옛 답이 나오지 않게)
       onEdit: () => {

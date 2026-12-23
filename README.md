@@ -110,6 +110,10 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 - 켜기 전에 개인정보처리방침의 '광고와 방문 분석 쿠키'를 고치고, `rejoice.kr/ads.txt`(루트 도메인)를 확인합니다.
 - 광고는 결과 버튼 바로 옆에 두지 않고, 자리마다 '광고' 표시가 붙습니다.
 
+## 기준 업데이트
+
+기준이 바뀌면 [UPDATE.md](UPDATE.md) 절차대로 고칩니다. `rules.json` 기준일이 30일 넘게 지나면 빌드 때 경고가 나오고, `npm run check:asof`로 따로 확인할 수 있습니다.
+
 ## 배포
 
 `main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트·빌드 후 GitHub Pages에 올립니다.
