@@ -96,3 +96,9 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 ### OG 이미지 다시 만들기
 
 `scripts/og-image.html`을 크롬·엣지에서 열고 개발자도구로 화면 크기를 1200×630으로 맞춘 뒤 캡처해 `public/og.png`로 저장합니다. (`tests/seo.test.ts`가 크기를 검사합니다.)
+
+## 배포
+
+`main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트·빌드 후 GitHub Pages에 올립니다.
+사용자 도메인 `loan.rejoice.kr`은 저장소 Settings → Pages의 Custom domain에 설정돼 있고,
+DNS에는 `loan` CNAME → `rejoice0809.github.io`를 넣습니다.
