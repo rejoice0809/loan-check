@@ -85,10 +85,18 @@ describe('rules.json', () => {
     expect(rules.asOf).toBe('2026-12-23');
   });
 
-  it('규제지역 목록은 비어 있고 TODO와 별도 기준일 칸이 있다', () => {
-    expect(rules.regulatedAreas).toEqual([]);
-    expect(rules.regulatedAreasMeta.todo).toMatch(/^TODO/);
-    expect(rules.regulatedAreasMeta).toHaveProperty('asOf');
+  it('규제지역 목록: 서울 전역 + 경기 12곳 (2026-12-18 유지 발표), 기준일·출처·확정 상태', () => {
+    const areas = rules.regulatedAreas;
+    expect(areas[0]).toBe('서울 전역(25개 자치구)');
+    // 경기 12곳 (구 단위로 셈)
+    const gyeonggi = areas.filter((a) => a.startsWith('경기 ')).flatMap((a) => (a.includes('·') ? a.split('·') : [a]));
+    expect(gyeonggi).toHaveLength(12);
+    const meta = rules.regulatedAreasMeta;
+    expect(meta.asOf).toBe('2026-12-18');
+    expect(meta.sourceUrl).toMatch(/^https:\/\//);
+    expect(meta.moreSources?.[0].url).toMatch(/^https:\/\//);
+    expect(meta.status).toBe('확정');
+    expect(meta.todo).toBeUndefined();
   });
 
   it('1차 상품 세 가지의 규칙이 모두 있다', () => {

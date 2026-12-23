@@ -92,7 +92,7 @@ describe('경계값: 연소득', () => {
   it('신혼은 본인 연소득이 7,000만원 이하면 부부합산이 8,500만원을 넘어도 통과', () => {
     const pass = judge({ marital: 'newlywed', incomeSelf: 7000, incomeSpouse: 9000 });
     expect(pass.level).toBe('high');
-    expect(pass.reasons.join()).toContain('신혼은 본인 연소득');
+    expect(pass.reasons.join()).toContain('신청인(채무자)인 본인 연소득');
     expect(judge({ marital: 'newlywed', incomeSelf: 7001, incomeSpouse: 9000 })).toMatchObject({ level: 'hard', row: 4 });
   });
 
@@ -185,5 +185,26 @@ describe('리뷰 수정: 예상 한도 문장', () => {
     const text = judge({}).reasons.join(' ');
     expect(text).toMatch(/최대한도 [^×]+원과 집값/);
     expect(text).not.toContain('원와');
+  });
+});
+
+describe('신혼 소득 특례: 부부 중 1인(채무자) 7,000만원 (HF 원문)', () => {
+  it('본인 소득이 넘고 배우자가 7,000만원 이하면 판정은 그대로(어려움), 배우자 신청을 안내', () => {
+    const r = judge({ marital: 'newlywed', incomeSelf: 9000, incomeSpouse: 3000 });
+    expect(r).toMatchObject({ level: 'hard', row: 4 });
+    expect(r.reasons.join()).toContain('배우자가 신청인(채무자)으로 신청하면');
+    expect(r.bankChecks[0]).toContain('배우자를 신청인(채무자)으로');
+  });
+
+  it('배우자도 7,000만원을 넘으면 안내하지 않는다', () => {
+    const r = judge({ marital: 'newlywed', incomeSelf: 9000, incomeSpouse: 7001 });
+    expect(r.row).toBe(4);
+    expect(r.reasons.join()).not.toContain('배우자가 신청인');
+  });
+
+  it('신혼이 아니면 안내하지 않는다', () => {
+    const r = judge({ marital: 'married', incomeSelf: 9000, incomeSpouse: 3000 });
+    expect(r.row).toBe(4);
+    expect(r.reasons.join()).not.toContain('배우자가 신청인');
   });
 });

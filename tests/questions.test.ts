@@ -4,6 +4,8 @@ import { judgeBogeumjari } from '../src/judge/bogeumjari.ts';
 import { judgeJeonse1House } from '../src/judge/jeonse1house.ts';
 import { judgeYouthBogeumjari } from '../src/judge/youthBogeumjari.ts';
 import {
+  capitalOrRegulatedHelp,
+  regulatedHelp,
   answerText,
   screensFor,
   toJeonse1HouseInput,
@@ -235,5 +237,27 @@ describe('답변 글', () => {
   it('금액은 쉼표와 억 단위를 함께 보여 준다', () => {
     const price = visibleScreens(screensFor('bogeumjari', rules), {}).flatMap((s) => s.questions).find((q) => q.id === 'price')!;
     expect(answerText(price, 30000)).toBe('30,000만원 (3억원)');
+  });
+});
+
+describe('규제지역 안내', () => {
+  it('보금자리론 규제지역 질문에 목록과 기준일을 보여 준다', () => {
+    const help = regulatedHelp(rules);
+    expect(help).toContain('2026-12-18 기준');
+    expect(help).toContain('서울 전역(25개 자치구)');
+    expect(help).toContain('경기 하남시');
+    expect(help).not.toContain('확인 중');
+  });
+
+  it("전세 '수도권·규제지역' 질문은 수도권 설명과 목록을 함께 보여 준다", () => {
+    const help = capitalOrRegulatedHelp(rules);
+    expect(help).toContain('수도권은 서울·인천·경기 전체예요.');
+    expect(help).toContain('모두 수도권 안에 있어요');
+  });
+
+  it('목록이 비면 확인 중 안내로 돌아간다', () => {
+    const empty = { ...rules, regulatedAreas: [] };
+    expect(regulatedHelp(empty)).toContain('확인 중');
+    expect(capitalOrRegulatedHelp(empty)).toContain('확인 중');
   });
 });

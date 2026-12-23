@@ -126,13 +126,22 @@ export function judgeBogeumjari(input: BogeumjariInput, rules: RulesData): Judge
   const newlywedSingleEarnerPass =
     input.marital === 'newlywed' && input.incomeSelf <= getNumber(rules, ID.incomeNewlywedSingle);
   if (income > incomeLimit && !newlywedSingleEarnerPass) {
+    const reasons = [
+      `${input.marital === 'single' ? '본인' : '부부합산'} 연소득 ${formatManwon(income)}이 기준 ${formatManwon(incomeLimit)}을 넘어요.`,
+    ];
+    // 판정은 입력한 본인을 신청인(채무자)으로 봄. 배우자가 기준 이하면 배우자 신청을 안내 (HF: 부부 중 1인(채무자))
+    const singleLimit = getNumber(rules, ID.incomeNewlywedSingle);
+    const spouseCanApply = input.marital === 'newlywed' && input.incomeSpouse <= singleLimit;
+    if (spouseCanApply) {
+      reasons.push(
+        `다만 배우자 연소득이 ${formatManwon(singleLimit)} 이하라서, 배우자가 신청인(채무자)으로 신청하면 신혼 소득 요건을 충족할 수 있어요.`,
+      );
+    }
     return {
       level: 'hard',
       row: 4,
-      reasons: [
-        `${input.marital === 'single' ? '본인' : '부부합산'} 연소득 ${formatManwon(income)}이 기준 ${formatManwon(incomeLimit)}을 넘어요.`,
-      ],
-      bankChecks,
+      reasons,
+      bankChecks: spouseCanApply ? ['배우자를 신청인(채무자)으로 할 때의 조건과 필요 서류', ...bankChecks] : bankChecks,
     };
   }
 
@@ -140,7 +149,7 @@ export function judgeBogeumjari(input: BogeumjariInput, rules: RulesData): Judge
   const reasons = limitReasons(input, rules, estimatedLimit);
   if (newlywedSingleEarnerPass && income > incomeLimit) {
     reasons.unshift(
-      `부부합산 연소득은 기준을 넘지만, 신혼은 본인 연소득이 ${formatManwon(getNumber(rules, ID.incomeNewlywedSingle))} 이하면 소득 요건을 인정해요.`,
+      `부부합산 연소득은 기준을 넘지만, 신혼은 신청인(채무자)인 본인 연소득이 ${formatManwon(getNumber(rules, ID.incomeNewlywedSingle))} 이하면 소득 요건을 인정해요.`,
     );
   }
 

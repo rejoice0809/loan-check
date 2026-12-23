@@ -61,12 +61,19 @@ const ownsCapitalApt = (a: Answers) => isOneHouse(a) && a.ownedHouse === 'capita
 const rentedOutCapitalApt = (a: Answers) => ownsCapitalApt(a) && a.rentedOut === 'yes';
 const nonResident = (a: Answers) => rentedOutCapitalApt(a) && a.everLived === 'no';
 
-function regulatedHelp(rules: RulesData): string {
+/** 규제지역 목록 안내 (rules.json의 regulatedAreas) */
+export function regulatedHelp(rules: RulesData): string {
   const meta = rules.regulatedAreasMeta;
   if (rules.regulatedAreas.length === 0) {
     return '규제지역 목록은 확인 중이에요. 잘 모르면 은행이나 국토교통부 발표로 확인해 주세요.';
   }
-  return `지금 규제지역(${meta.asOf ?? '기준일 확인 중'} 기준): ${rules.regulatedAreas.join(', ')}`;
+  return `지금 규제지역(조정대상지역·투기과열지구, ${meta.asOf ?? '기준일 확인 중'} 기준): ${rules.regulatedAreas.join(', ')}`;
+}
+
+/** '수도권·규제지역'을 묻는 질문의 안내. 지금 규제지역은 모두 수도권 안이라 수도권 여부만 보면 돼요. */
+export function capitalOrRegulatedHelp(rules: RulesData): string {
+  if (rules.regulatedAreas.length === 0) return regulatedHelp(rules);
+  return `수도권은 서울·인천·경기 전체예요. ${regulatedHelp(rules)}. 지금 규제지역은 모두 수도권 안에 있어요.`;
 }
 
 function jeonseScreens(rules: RulesData): Screen[] {
@@ -96,7 +103,7 @@ function jeonseScreens(rules: RulesData): Screen[] {
           id: 'ownedHouse',
           kind: 'choice',
           label: '가진 집은 어떤 집인가요?',
-          help: regulatedHelp(rules),
+          help: capitalOrRegulatedHelp(rules),
           when: isOneHouse,
           options: [
             { value: 'capitalApartment', label: '수도권·규제지역 아파트' },
@@ -160,7 +167,7 @@ function jeonseScreens(rules: RulesData): Screen[] {
           id: 'jeonseRegion',
           kind: 'choice',
           label: '전셋집은 어디에 있나요?',
-          help: regulatedHelp(rules),
+          help: capitalOrRegulatedHelp(rules),
           when: (a) => isOneHouse(a) && !nonResident(a),
           options: [
             { value: 'capital', label: '수도권·규제지역' },

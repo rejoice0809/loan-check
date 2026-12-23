@@ -58,6 +58,8 @@ export interface RegulatedAreasMeta {
   sourceTitle: string | null;
   sourceUrl: string | null;
   status: RuleStatus;
+  moreSources?: SourceLink[];
+  note?: string;
   todo?: string;
 }
 
