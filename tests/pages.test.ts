@@ -1,0 +1,48 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { pages } from '../pages.config.ts';
+import { applyPartials, toPagePath } from '../src/partials.ts';
+
+const root = resolve(import.meta.dirname, '..');
+
+describe('페이지 뼈대', () => {
+  it('7개 페이지가 등록돼 있다', () => {
+    expect(pages.map((p) => p.name)).toEqual([
+      'index',
+      'jeonse-1house',
+      'bogeumjari',
+      'youth-bogeumjari',
+      'about',
+      'privacy',
+      'changelog',
+    ]);
+  });
+
+  it.each(pages)('$file: lang="ko", 제목, 공통 헤더·푸터 자리, styles.css를 가진다', (page) => {
+    const path = resolve(root, page.file);
+    expect(existsSync(path)).toBe(true);
+    const html = readFileSync(path, 'utf8');
+    expect(html).toContain('<html lang="ko">');
+    expect(html).toContain(`<h1>${page.title}</h1>`);
+    expect(html).toContain('<!-- @header -->');
+    expect(html).toContain('<!-- @footer -->');
+    expect(html).toContain('href="/src/styles.css"');
+  });
+});
+
+describe('공통 헤더·푸터', () => {
+  it('자리 표시를 헤더·푸터로 바꾸고 현재 페이지 링크를 표시한다', () => {
+    const html = applyPartials('<!-- @header --><main></main><!-- @footer -->', '/privacy/');
+    expect(html).toContain('<header class="site-header">');
+    expect(html).toContain('<footer class="site-footer">');
+    expect(html).toContain('href="/privacy/" aria-current="page"');
+    expect(html).not.toContain('<!-- @');
+  });
+
+  it('HTML 경로를 사이트 주소로 바꾼다', () => {
+    expect(toPagePath('/index.html')).toBe('/');
+    expect(toPagePath('/bogeumjari/index.html')).toBe('/bogeumjari/');
+    expect(toPagePath('/bogeumjari/')).toBe('/bogeumjari/');
+  });
+});

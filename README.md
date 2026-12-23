@@ -1,0 +1,52 @@
+# 전세대출·보금자리론 자격 체크
+
+1주택자 전세대출 1월 변경, 보금자리론, 청년미래보금자리론(잠정) 자격을 미리 확인하는 정적 웹사이트입니다.
+공개 예정 주소: https://loan.rejoice.kr
+
+- Vite + TypeScript (프레임워크 없음), 여러 페이지 빌드
+- 테스트: Vitest
+- 입력값은 브라우저 안에서만 계산하고 저장·전송하지 않습니다.
+
+## 실행 방법
+
+Node.js 22.12 이상이 필요합니다(Vitest 요구 사항).
+
+```bash
+npm install        # 처음 한 번
+npm run dev        # 개발 서버 (http://localhost:5173)
+npm test           # 테스트 한 번 실행
+npm run test:watch # 파일이 바뀔 때마다 테스트
+npm run build      # 타입 검사 후 dist/에 빌드
+npm run preview    # 빌드 결과 미리 보기
+```
+
+## 페이지
+
+| 주소 | 파일 | 내용 |
+| --- | --- | --- |
+| `/` | `index.html` | 첫 화면 |
+| `/jeonse-1house/` | `jeonse-1house/index.html` | 1주택자 전세대출 1월 변경 체크 |
+| `/bogeumjari/` | `bogeumjari/index.html` | 보금자리론 자격 체크 |
+| `/youth-bogeumjari/` | `youth-bogeumjari/index.html` | 청년미래보금자리론 예비 체크 (잠정) |
+| `/about/` | `about/index.html` | 사이트 소개 |
+| `/privacy/` | `privacy/index.html` | 개인정보처리방침 |
+| `/changelog/` | `changelog/index.html` | 변경 이력 |
+
+페이지를 추가하려면 HTML 파일을 만들고 `pages.config.ts`에 한 줄을 넣으면 빌드 입력과 테스트에 함께 반영됩니다.
+
+## 공통 헤더·푸터
+
+각 HTML의 `<!-- @header -->`, `<!-- @footer -->` 자리에 `src/partials/header.html`, `src/partials/footer.html`이 들어갑니다(`src/partials.ts`의 Vite 플러그인).
+빌드된 HTML에 그대로 들어가므로 자바스크립트 없이도 보이고, 현재 페이지 링크에는 `aria-current="page"`가 붙습니다.
+
+## 폴더 구조
+
+```
+pages.config.ts     페이지 목록 (빌드 입력·테스트 공용)
+vite.config.ts      Vite·Vitest 설정
+src/styles.css      모바일 우선 공통 CSS
+src/main.ts         모든 페이지의 스크립트 진입점
+src/partials/       공통 헤더·푸터 HTML
+src/partials.ts     헤더·푸터를 넣는 Vite 플러그인
+tests/              Vitest 테스트
+```
