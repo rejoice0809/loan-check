@@ -12,6 +12,63 @@
     <!-- @header -->
     <main class="page">
       <h1>전세대출·보금자리론 자격 체크</h1>
+      <p class="lead">
+        몇 가지 질문에 답하면 2027년 1월부터 바뀌는 전세대출 기준과 보금자리론·청년미래보금자리론 자격을 미리 확인할 수 있어요.
+        입력한 값은 저장하거나 보내지 않아요.
+      </p>
+      <p class="asof">기준일 <time datetime="{{asOf}}">{{asOf}}</time></p>
+
+      <ul class="product-cards">
+        <li>
+          <a class="product-card" href="/jeonse-1house/">
+            <span class="product-card-title">1주택자 전세대출 1월 변경 체크</span>
+            <span class="product-card-desc">집이 한 채 있는데 전세 사는 분. 1월부터 보증비율과 비거주 1주택자 제한이 바뀌어요.</span>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="/bogeumjari/">
+            <span class="product-card-title">보금자리론 자격 체크</span>
+            <span class="product-card-desc">{{v:bogeumjari.priceCap}} 이하 집을 살 계획인 분. 소득·집값 기준과 예상 한도를 확인해요.</span>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="/youth-bogeumjari/">
+            <span class="product-card-title">청년미래보금자리론 예비 체크 <span class="status status-tentative">잠정</span></span>
+            <span class="product-card-desc">빌라·다세대 등 아파트 외 주택을 살 청년. 출시 전이라 발표·보도된 기준으로 확인해요.</span>
+          </a>
+        </li>
+      </ul>
+
+      <section class="content-section">
+        <h2>2027년 1월부터 바뀌는 것</h2>
+        <ol class="changes">
+          <li>
+            <strong>1월 1일</strong> 1주택자 전세대출 보증비율이 수도권·규제지역 {{v:jeonse1house.guaranteeRatio.capital}},
+            그 외 지역 {{v:jeonse1house.guaranteeRatio.other}}로 줄어요.
+          </li>
+          <li>
+            <strong>1월 1일</strong> 수도권·규제지역 아파트를 세 놓고 본인·배우자 모두 그 집에 산 적이 없으면
+            전세대출 신규·만기연장이 제한돼요.
+          </li>
+          <li>
+            <strong>{{v:youthBogeumjari.launch}}</strong> 청년미래보금자리론이 출시될 예정이에요{{s:youthBogeumjari.launch}}.
+            {{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택이 대상이에요.
+          </li>
+        </ol>
+        <p class="note">
+          출처: <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148970085" target="_blank" rel="noopener noreferrer">정책브리핑 카드뉴스</a>,
+          <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148970396" target="_blank" rel="noopener noreferrer">정책브리핑 기사</a>,
+          <a href="https://www.fsc.go.kr/no010102/87550" target="_blank" rel="noopener noreferrer">금융위원회 보도설명자료</a>
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>이 사이트의 결과는 참고용이에요</h2>
+        <p>
+          정부·공공기관이 공개한 기준으로 미리 따져 보는 예비 판정이에요. 실제 대출 여부와 한도는 은행과 보증기관 심사로 정해져요.
+          기준마다 출처와 기준일을 적어 두었고, 기준이 바뀌면 <a href="/changelog/">변경 이력</a>에 남겨요.
+        </p>
+      </section>
     </main>
     <!-- @footer -->
     <script type="module" src="/src/main.ts"></script>

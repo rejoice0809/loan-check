@@ -447,3 +447,194 @@ h1 {
   font: inherit;
   font-size: 1rem;
 }
+
+/* ── 본문 (7단계) ─────────────────────────────────── */
+
+.lead {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.asof {
+  margin: 0 0 20px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.notice {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fff8e1;
+  font-size: 0.95rem;
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.content-section {
+  margin-top: 40px;
+}
+
+.content-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.content-section ul,
+.content-section ol {
+  padding-left: 1.2em;
+}
+
+.content-section li + li {
+  margin-top: 6px;
+}
+
+/* 상태 표시 */
+.status {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.status-confirmed { background: #dcf3e3; color: #135c28; }
+.status-tentative { background: #fff1c2; color: #6b4d00; }
+.status-unverified { background: var(--color-surface); color: var(--color-muted); border: 1px dashed var(--color-muted); }
+
+.status-mark {
+  margin-left: 2px;
+  font-weight: 700;
+  color: #6b4d00;
+}
+
+.status-mark.status-unverified {
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+}
+
+/* 첫 화면 상품 카드 */
+.product-cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: block;
+  padding: 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.product-card:hover,
+.product-card:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.product-card-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.product-card-desc {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.changes li {
+  padding-left: 2px;
+}
+
+/* 기준 표 */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.rules-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.rules-table th,
+.rules-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.rules-table thead th {
+  border-bottom-width: 2px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.rules-table tbody th {
+  width: 32%;
+  font-weight: 700;
+}
+
+.rules-table td:last-child {
+  width: 1%;
+}
+
+/* 자주 묻는 질문 */
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.faq-item p {
+  margin: 0;
+}
+
+.faq-item ul {
+  margin: 8px 0 0;
+}
+
+/* 변경 이력 */
+.changelog {
+  padding: 0;
+  list-style: none;
+}
+
+.changelog h2 {
+  margin: 24px 0 8px;
+  font-size: 1.1rem;
+}
+
+.changelog ul {
+  padding-left: 1.2em;
+}

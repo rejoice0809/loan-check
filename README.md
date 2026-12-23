@@ -50,6 +50,7 @@ src/data/rules.json 판정 기준 데이터 (값·기준일·출처·상태)
 src/data/rules.ts   기준 데이터 타입과 도우미(getRule, getNumber, validateRules)
 src/judge/          판정 함수 (순수 함수, 입력과 rules를 받아 결과를 돌려줌)
 src/wizard/         단계형 질문 화면 (questions.ts: 질문·흐름, wizard.ts: 화면)
+src/content/render.ts 본문 자리표시를 rules.json 값으로 바꿈 (빌드 때)
 src/result/         결과 카드, 결과 링크(답을 URL 쿼리로), 사용한 규칙의 출처, 면책 문구
 public/             그대로 복사되는 파일 (favicon.svg)
 src/partials/       공통 헤더·푸터 HTML
@@ -65,3 +66,19 @@ tests/              Vitest 테스트 (wizard.test.ts는 happy-dom으로 화면�
 - `status`: `확정`(공식 원문 확인) / `잠정`(발표됐지만 세부 미정, 또는 보도로만 확인) / `미확인`(확인 못 함·최신 여부 모름)
 - 기준이 바뀌면 값·기준일·출처·상태를 고치고 `npm test`를 돌립니다. `tests/rules.test.ts`가 기준일·출처 누락과 상태를 검사하므로, 상태를 바꿀 때는 테스트의 기대값도 함께 고칩니다.
 - `regulatedAreas`(규제지역 목록)는 아직 비어 있습니다(TODO).
+
+## 본문 숫자는 rules.json에서
+
+페이지 HTML에 숫자를 직접 쓰지 말고 자리표시를 씁니다. 빌드 때 rules.json 값으로 바뀌어 HTML에 들어가므로 자바스크립트 없이도 보입니다.
+
+| 자리표시 | 결과 예 |
+| --- | --- |
+| `{{v:bogeumjari.priceCap}}` | 6억원 |
+| `{{s:youthBogeumjari.maxAge}}` | (잠정) — 확정이면 아무것도 안 나옴 |
+| `{{d:규칙id}}` | 그 규칙의 기준일 |
+| `{{asOf}}` | 사이트 기준일 |
+| `{{options:규칙id}}` | 선택지 목록 |
+| `<!-- @rules-table:bogeumjari -->` | 상품 기준 표 |
+| `<!-- @sources:bogeumjari -->` | 상품 출처 목록 |
+
+없는 규칙 id를 쓰면 빌드가 멈춥니다.

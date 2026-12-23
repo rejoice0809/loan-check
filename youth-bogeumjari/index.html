@@ -12,8 +12,78 @@
     <!-- @header -->
     <main class="page">
       <h1>청년미래보금자리론 예비 체크 (잠정)</h1>
+      <p class="lead">
+        청년미래보금자리론은 {{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택(빌라·다세대 등)을 사는 청년을 돕는 새 상품이에요.
+        아직 출시 전이라 정부 발표와 보도된 기준으로 미리 확인해요.
+      </p>
+      <p class="notice">
+        <span class="status status-tentative">잠정</span>
+        나이·소득·면적 기준은 공식 원문이 아니라 보도로 확인한 값이에요. 공식 세부가 나오면 바로 고칠게요.
+      </p>
+      <p class="asof">기준일 <time datetime="{{asOf}}">{{asOf}}</time></p>
       <section class="wizard-slot" data-wizard="youthBogeumjari" aria-label="자격 체크 질문">
-        <noscript><p class="wizard-noscript">질문에 답하고 결과를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        <noscript><p class="wizard-noscript">질문에 답하고 결과를 보려면 자바스크립트를 켜 주세요. 아래 기준 표와 자주 묻는 질문은 그대로 볼 수 있어요.</p></noscript>
+      </section>
+
+      <section class="content-section">
+        <h2>기준 표</h2>
+        <!-- @rules-table:youthBogeumjari -->
+      </section>
+
+      <section class="content-section faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div class="faq-item">
+          <h3>어떤 상품인가요?</h3>
+          <p>
+            {{v:youthBogeumjari.priceCap}} 이하 아파트 외 주택을 살 때 받는 대출로, 일반 보금자리론에 더해 새로 생기는 상품이에요.
+            규모는 {{v:youthBogeumjari.program}}로 발표됐어요.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>언제 출시되나요?</h3>
+          <p>{{v:youthBogeumjari.launch}} 출시 예정이에요{{s:youthBogeumjari.launch}}. 정확한 날짜는 아직 발표되지 않았어요.</p>
+        </div>
+        <div class="faq-item">
+          <h3>누가 받을 수 있나요?</h3>
+          <p>
+            보도된 기준으로는 {{v:youthBogeumjari.maxAge}} 이하, 생애최초 구입, 연소득 {{v:youthBogeumjari.incomeLimit}} 이하,
+            전용면적 {{v:youthBogeumjari.maxArea}} 이하예요{{s:youthBogeumjari.maxAge}}. 신혼부부는 두 사람 중 한 명만 소득 기준에 들면 돼요.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>아파트는 안 되나요?</h3>
+          <p>
+            이 상품은 아파트 외 주택이 대상이에요. 아파트를 살 계획이면 <a href="/bogeumjari/">보금자리론 자격 체크</a>를 해 보세요.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>오피스텔도 되나요?</h3>
+          <p>
+            오피스텔을 대상에 넣는 법 개정이 추진 중이에요{{s:youthBogeumjari.officetel}}. 출시 때 포함되는지 확인이 필요해요.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>금리와 LTV는 어떻게 되나요?</h3>
+          <p>
+            금리는 일반 보금자리론보다 약 {{v:youthBogeumjari.rateDiscount}} 낮게 정해질 예정이에요{{s:youthBogeumjari.rateDiscount}}.
+            LTV는 우대를 받으면 최대 {{v:youthBogeumjari.ltvMax}}이고, 생애최초 LTV는 수도권·규제지역
+            {{v:youthBogeumjari.ltvFirstHome.capital}}, 그 외 지역 {{v:youthBogeumjari.ltvFirstHome.other}}가 유지돼요{{s:youthBogeumjari.ltvFirstHome.capital}}.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>결과가 나중에 바뀔 수 있나요?</h3>
+          <p>
+            네. 출시 때 공식 기준이 보도와 다르면 결과가 달라질 수 있어요. 기준이 바뀌면 이 페이지와
+            <a href="/changelog/">변경 이력</a>에 날짜와 함께 남겨요.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>출처</h2>
+        <!-- @sources:youthBogeumjari -->
+        <p class="note">나이·소득·면적·오피스텔 기준은 언론 보도로 확인했고, 공식 원문은 아직 확인하지 못했어요.</p>
+        <p class="asof">기준일 <time datetime="{{asOf}}">{{asOf}}</time></p>
       </section>
     </main>
     <!-- @footer -->

@@ -12,6 +12,57 @@
     <!-- @header -->
     <main class="page">
       <h1>사이트 소개</h1>
+
+      <section class="content-section">
+        <h2>이 사이트는</h2>
+        <p>
+          전세대출과 보금자리론 기준이 바뀔 때, 내가 해당되는지 몇 가지 질문으로 미리 확인해 볼 수 있게 만든 사이트예요.
+          지금은 세 가지를 확인할 수 있어요.
+        </p>
+        <ul>
+          <li><a href="/jeonse-1house/">1주택자 전세대출 1월 변경 체크</a></li>
+          <li><a href="/bogeumjari/">보금자리론 자격 체크</a></li>
+          <li><a href="/youth-bogeumjari/">청년미래보금자리론 예비 체크</a> (출시 전, 잠정)</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>운영 목적</h2>
+        <p>
+          대출 기준은 보도자료·상품 안내 여러 곳에 흩어져 있고, 바뀌는 날짜도 제각각이에요.
+          공식 자료를 한곳에 모아 쉬운 말로 정리하고, 은행에 가기 전에 무엇을 물어봐야 하는지 알려 드리는 것이 목적이에요.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>대출을 중개하거나 권유하지 않아요</h2>
+        <p>
+          이 사이트는 대출 상품을 팔거나 중개하지 않고, 특정 은행이나 상품을 추천하지 않아요. 신청은 은행이나 각 기관의
+          공식 창구에서 해 주세요. 결과는 공개된 기준으로 따져 본 참고용 예비 판정이고, 실제 대출 여부와 한도는 은행과
+          보증기관(HUG·HF·SGI) 심사로 정해져요.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>기준은 어떻게 정리하나요</h2>
+        <p>
+          모든 기준에 출처와 기준일을 적고, 확인한 정도에 따라 세 가지로 표시해요.
+        </p>
+        <ul>
+          <li><span class="status status-confirmed">확정</span> 정부·공공기관 원문에서 확인한 값</li>
+          <li><span class="status status-tentative">잠정</span> 발표됐지만 세부가 정해지지 않았거나, 공식 원문 없이 보도로만 확인한 값</li>
+          <li><span class="status status-unverified">확인 중</span> 공식 자료로 확인하지 못했거나 최신인지 확인하지 못한 값</li>
+        </ul>
+        <p>
+          기준이 바뀌면 고치고 <a href="/changelog/">변경 이력</a>에 날짜와 함께 남겨요. 지금 기준일은
+          <time datetime="{{asOf}}">{{asOf}}</time>이에요.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>문의</h2>
+        <p>문의 방법은 준비 중이에요.</p>
+      </section>
     </main>
     <!-- @footer -->
     <script type="module" src="/src/main.ts"></script>
